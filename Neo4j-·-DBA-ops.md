@@ -19,12 +19,14 @@ https://neo4j.com/docs/operations-manual/current/manage-databases/configuration/
 
 |Command|Description|
 |---|---|
-|CREATE DATABASE name|Create and start a new database.|
-|DROP DATABASE name|Drop (remove) an existing database.|
-|START DATABASE name| Start a database that has been stopped.|
-|STOP DATABASE name| Shut down a database.|
-|SHOW DATABASE name| Show the status of a specific database.|
-|SHOW DATABASES Show| the name and status of all the databases.|
-|SHOW DEFAULT DATABASE| Show the name and status of the default database.|
+|`:dbs`|Show all available databases (similar to `SHOW DATABASES`)|
+|`:use ‹name›`|Updates which database to use as target for Cypher.|
+|`CREATE DATABASE ‹name›`|Create and start a new database.|
+|`DROP DATABASE ‹name›`|Drop (remove) an existing database.|
+|`START DATABASE ‹name›`| Start a database that has been stopped.|
+|`STOP DATABASE ‹name›`| Shut down a database.|
+|`SHOW DATABASE ‹name›`| Show the status of a specific database.|
+|`SHOW DATABASES`|Show the name and status of all the databases.|
+|`SHOW DEFAULT DATABASE`| Show the name and status of the default database.|
 
 * All of the above commands are executed as Cypher commands, and the database name is subject to the standard Cypher restrictions on valid identifiers. In particular, the `-` (dash) and `.` (dot) characters are not legal in Cypher variables, and therefore names with dashes must be enclosed within back-ticks. For example, CREATE DATABASE \`main-db\`. Database names are the only identifier for which dots don’t need to be escaped. For example, `main.db` is a valid database name. 
