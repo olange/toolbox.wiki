@@ -8,7 +8,8 @@ $ neo4j-admin dump --database=neo4j   --to=/data/backups/20200618-neo4j-import-b
 $ neo4j-admin load --database=neo4j --from=/data/backups/20200618-neo4j-import-before-simplification.dump [--force]
 ```
 
-* `neo4j-admin` must be invoked as the `neo4j` user to ensure the appropriate file permissions;
+* `neo4j-admin` must be invoked as the `neo4j` user to ensure the appropriate file permissions (`sudo -u neo4j neo4j-admin …`);
+* The database needs to be stopped before dumping it, then restarted, using `STOP/START DATABASE`
 * If the database doesn’t exist prior to loading, it must be created, using `CREATE DATABASE`
 * When loading database dumps, if a previous version of the database already exists, you must drop it first, using `DROP DATABASE`.
 
