@@ -1,9 +1,14 @@
-# Dump and load databases
+## Dump and load databases
 
-Neo4j Operations Manual › 15.7. Dump and load databases
+Neo4j Operations Manual › 15.7. Dump and load databases  
 https://neo4j.com/docs/operations-manual/current/tools/dump-load/
 
 ```bash
 $ neo4j-admin dump --database=neo4j   --to=/data/backups/20200618-neo4j-import-before-simplification.dump
 $ neo4j-admin load --database=neo4j --from=/data/backups/20200618-neo4j-import-before-simplification.dump [--force]
 ```
+
+* `neo4j-admin` must be invoked as the `neo4j` user to ensure the appropriate file permissions;
+* If the database doesn’t exist prior to loading, it must be created, using `CREATE DATABASE`
+* When loading database dumps, if a previous version of the database already exists, you must drop it first, using `DROP DATABASE`.
+
