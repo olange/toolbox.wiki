@@ -38,7 +38,7 @@ $ neo4j-admin restore --database neo4j --from data/backups/neo4j/
 
 ## Copy a database and optionaly apply filters
 
-````bash
+```bash
 $ neo4j-admin copy (--from-database=<database> | --from-path=<path>) [--force]
                    [--verbose] [--from-pagecache=<size>] [--from-path-tx=<path>]
                    --to-database=<database> [--to-format=<format>]
