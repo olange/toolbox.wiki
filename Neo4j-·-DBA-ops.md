@@ -1,17 +1,25 @@
+For most operations hereafter, remember that `neo4j-admin` must be invoked as the `neo4j` user to ensure the appropriate file permissions and limits:
+
+```bash
+sudo -u neo4j neo4j-admin ‹command›
+```
+
+## Backup and restore databases
+
+```bash
+$ neo4j-admin backup --database=neo4j --backup-dir=data/backups/neo4j/
+$ neo4j-admin restore --database neo4j --from data/backups/neo4j/
+```
+
 ## Dump and load databases
 
 Neo4j Operations Manual › Tools › 15.7. Dump and load databases  
 https://neo4j.com/docs/operations-manual/current/tools/dump-load/
 
 ```bash
-$ neo4j-admin dump --database=neo4j   --to=/data/backups/20200618-neo4j-import-before-simplification.dump
-$ neo4j-admin load --database=neo4j --from=/data/backups/20200618-neo4j-import-before-simplification.dump [--force]
+$ neo4j-admin dump --database=neo4j   --to=data/dumps/20200618-db-neo4j.dump
+$ neo4j-admin load --database=neo4j --from=data/dumps/20200618-db-neo4j.dump [--force]
 ```
-
-Note
-
-* `neo4j-admin` must be invoked as the `neo4j` user to ensure the appropriate file permissions and limits:  
-  `sudo -u neo4j neo4j-admin ‹command›`
 
 Load and dump operations are meant to move a database from one system to another; they are bit of impractical for _snapshots_:
 
