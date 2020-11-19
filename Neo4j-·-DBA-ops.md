@@ -8,11 +8,16 @@ $ neo4j-admin dump --database=neo4j   --to=/data/backups/20200618-neo4j-import-b
 $ neo4j-admin load --database=neo4j --from=/data/backups/20200618-neo4j-import-before-simplification.dump [--force]
 ```
 
+Note
+
 * `neo4j-admin` must be invoked as the `neo4j` user to ensure the appropriate file permissions and limits:  
   `sudo -u neo4j neo4j-admin ‹command›`
+
+Load and dump operations are meant to move a database from one system to another; they are bit of impractical for _snapshots_:
+
 * The database needs to be stopped before dumping it, then restarted, using `STOP/START DATABASE`
 * If the database doesn’t exist prior to loading, it must be created, using `CREATE DATABASE`
-* When loading database dumps, if a previous version of the database already exists, you must drop it first, using `DROP DATABASE`.
+* When loading database dumps, if the database already exists, you must drop it first, using `DROP DATABASE`.
 
 ## Administration
 
