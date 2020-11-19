@@ -1,0 +1,9 @@
+# Dump and load databases
+
+Neo4j Operations Manual › 15.7. Dump and load databases
+https://neo4j.com/docs/operations-manual/current/tools/dump-load/
+
+```bash
+$ neo4j-admin dump --database=neo4j   --to=/data/backups/20200618-neo4j-import-before-simplification.dump
+$ neo4j-admin load --database=neo4j --from=/data/backups/20200618-neo4j-import-before-simplification.dump [--force]
+```
