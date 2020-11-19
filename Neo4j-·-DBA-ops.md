@@ -19,13 +19,14 @@ Example:
 $ sudo -u neo4j cypher-shell
 username: neo4j
 password: *****
+
 Connected to Neo4j 4.1.0 at neo4j://localhost:7687 as user neo4j.
 Type :help for a list of available commands or :exit to exit the shell.
 Note that Cypher queries must end with a semicolon.
 neo4j@neo4j> SHOW DATABASES;
 …
-neo4j@neo4j> :use truc
-neo4j@truc> 
+neo4j@neo4j> :use ‹databaseName›
+neo4j@truc> :source ‹path/to/my-script.cypher›
 ```
 
 ## Backup and restore databases
@@ -33,6 +34,18 @@ neo4j@truc>
 ```bash
 $ neo4j-admin backup --database=neo4j --backup-dir=data/backups/neo4j/
 $ neo4j-admin restore --database neo4j --from data/backups/neo4j/
+```
+
+## Copy a database and optionaly apply filters
+
+````bash
+$ neo4j-admin copy (--from-database=<database> | --from-path=<path>) [--force]
+                   [--verbose] [--from-pagecache=<size>] [--from-path-tx=<path>]
+                   --to-database=<database> [--to-format=<format>]
+                   [--to-pagecache=<size>] [--delete-nodes-with-labels=<label>[,
+                   <label>...]]... [--skip-labels=<label>[,<label>...]]...
+                   [--skip-properties=<property>[,<property>...]]...
+                   [--skip-relationships=<relationship>[,<relationship>...]]...
 ```
 
 ## Dump and load databases
