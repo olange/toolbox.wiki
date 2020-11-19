@@ -26,3 +26,5 @@ https://neo4j.com/docs/operations-manual/current/manage-databases/configuration/
 |SHOW DATABASE name| Show the status of a specific database.|
 |SHOW DATABASES Show| the name and status of all the databases.|
 |SHOW DEFAULT DATABASE| Show the name and status of the default database.|
+
+* All of the above commands are executed as Cypher commands, and the database name is subject to the standard Cypher restrictions on valid identifiers. In particular, the `-` (dash) and `.` (dot) characters are not legal in Cypher variables, and therefore names with dashes must be enclosed within back-ticks. For example, CREATE DATABASE \`main-db\`. Database names are the only identifier for which dots don’t need to be escaped. For example, `main.db` is a valid database name. 
