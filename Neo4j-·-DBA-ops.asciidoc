@@ -1,6 +1,6 @@
 ## Dump and load databases
 
-Neo4j Operations Manual › 15.7. Dump and load databases  
+Neo4j Operations Manual › Tools › 15.7. Dump and load databases  
 https://neo4j.com/docs/operations-manual/current/tools/dump-load/
 
 ```bash
@@ -12,3 +12,16 @@ $ neo4j-admin load --database=neo4j --from=/data/backups/20200618-neo4j-import-b
 * If the database doesn’t exist prior to loading, it must be created, using `CREATE DATABASE`
 * When loading database dumps, if a previous version of the database already exists, you must drop it first, using `DROP DATABASE`.
 
+## Administration
+
+Neo4j Operations Manual › Manage Databases › Administration and configuration  
+https://neo4j.com/docs/operations-manual/current/manage-databases/configuration/#manage-databases-administration
+
+|Command|Description|
+|CREATE DATABASE name|Create and start a new database.|
+|DROP DATABASE name|Drop (remove) an existing database.|
+|START DATABASE name| Start a database that has been stopped.|
+|STOP DATABASE name| Shut down a database.|
+|SHOW DATABASE name| Show the status of a specific database.|
+|SHOW DATABASES Show| the name and status of all the databases.|
+|SHOW DEFAULT DATABASE| Show the name and status of the default database.|
