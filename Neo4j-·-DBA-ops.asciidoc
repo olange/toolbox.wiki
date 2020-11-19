@@ -18,6 +18,7 @@ Neo4j Operations Manual › Manage Databases › Administration and configuratio
 https://neo4j.com/docs/operations-manual/current/manage-databases/configuration/#manage-databases-administration
 
 |Command|Description|
+|---|---|
 |CREATE DATABASE name|Create and start a new database.|
 |DROP DATABASE name|Drop (remove) an existing database.|
 |START DATABASE name| Start a database that has been stopped.|
