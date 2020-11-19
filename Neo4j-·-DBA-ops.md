@@ -4,6 +4,30 @@ For most operations hereafter, remember that `neo4j-admin` must be invoked as th
 $ sudo -u neo4j neo4j-admin ‹command›
 ```
 
+## Running Cypher commands from the shell
+
+Neo4j Operations Manual › Tools › Cypher Shell  
+https://neo4j.com/docs/operations-manual/current/tools/cypher-shell/
+
+```bash
+$ cypher-shell -u ‹username› [-p ‹password›] [--database ‹name›] [cypher command]
+```
+
+Example:
+
+```bash
+$ sudo -u neo4j cypher-shell
+username: neo4j
+password: *****
+Connected to Neo4j 4.1.0 at neo4j://localhost:7687 as user neo4j.
+Type :help for a list of available commands or :exit to exit the shell.
+Note that Cypher queries must end with a semicolon.
+neo4j@neo4j> SHOW DATABASES;
+…
+neo4j@neo4j> :use truc
+neo4j@truc> 
+```
+
 ## Backup and restore databases
 
 ```bash
@@ -13,7 +37,7 @@ $ neo4j-admin restore --database neo4j --from data/backups/neo4j/
 
 ## Dump and load databases
 
-Neo4j Operations Manual › Tools › 15.7. Dump and load databases  
+Neo4j Operations Manual › Tools › Dump and load databases  
 https://neo4j.com/docs/operations-manual/current/tools/dump-load/
 
 ```bash
@@ -21,7 +45,7 @@ $ neo4j-admin dump --database=neo4j   --to=data/dumps/20200618-db-neo4j.dump
 $ neo4j-admin load --database=neo4j --from=data/dumps/20200618-db-neo4j.dump [--force]
 ```
 
-Load and dump operations are meant to move a database from one system to another; they are bit of impractical for _snapshots_:
+Load and dump operations are are meant to move a database from one system to another, but they are a bit of impractical for taking snapshots of _online_ databases:
 
 * The database needs to be stopped before dumping it, then restarted, using `STOP/START DATABASE`
 * If the database doesn’t exist prior to loading, it must be created, using `CREATE DATABASE`
@@ -44,4 +68,4 @@ https://neo4j.com/docs/operations-manual/current/manage-databases/configuration/
 |`SHOW DATABASES`|Show the name and status of all the databases.|
 |`SHOW DEFAULT DATABASE`| Show the name and status of the default database.|
 
-* All of the above commands are executed as Cypher commands, and the database name is subject to the standard Cypher restrictions on valid identifiers. In particular, the `-` (dash) and `.` (dot) characters are not legal in Cypher variables, and therefore names with dashes must be enclosed within back-ticks. For example, CREATE DATABASE \`main-db\`. Database names are the only identifier for which dots don’t need to be escaped. For example, `main.db` is a valid database name. 
+All of the above commands are executed as Cypher commands, and the database name is subject to the standard Cypher restrictions on valid identifiers. In particular, the `-` (dash) and `.` (dot) characters are not legal in Cypher variables, and therefore names with dashes must be enclosed within back-ticks. For example, CREATE DATABASE \`main-db\`. Database names are the only identifier for which dots don’t need to be escaped. For example, `main.db` is a valid database name.
