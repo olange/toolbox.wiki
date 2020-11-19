@@ -38,6 +38,9 @@ $ neo4j-admin restore --database neo4j --from data/backups/neo4j/
 
 ## Copy a database and optionaly apply filters
 
+Neo4j Operations Manual › Tools › Copy a database  
+https://neo4j.com/docs/operations-manual/current/tools/copy/
+
 ```bash
 $ neo4j-admin copy (--from-database=<database> | --from-path=<path>) [--force]
                    [--verbose] [--from-pagecache=<size>] [--from-path-tx=<path>]
@@ -46,6 +49,12 @@ $ neo4j-admin copy (--from-database=<database> | --from-path=<path>) [--force]
                    <label>...]]... [--skip-labels=<label>[,<label>...]]...
                    [--skip-properties=<property>[,<property>...]]...
                    [--skip-relationships=<relationship>[,<relationship>...]]...
+```
+
+Don't forget that after a copy, even if a new database exists on the server, it is _not automatically picked up_ by Neo4j! To start the new database copy, you have to insert it into Neo4j with the following Cypher query; Neo4j will then detect the copied database and begin to use that:
+
+```cypher
+CREATE DATABASE copy;
 ```
 
 ## Dump and load databases
