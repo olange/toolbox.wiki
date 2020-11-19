@@ -1,7 +1,7 @@
-For most operations hereafter, remember that `neo4j-admin` must be invoked as the `neo4j` user to ensure the appropriate file permissions and limits:
+For most operations hereafter, remember that `neo4j-admin` must be invoked as the `neo4j` user to ensure the appropriate file permissions and limits. You can precede every invocation of `neo4j-admnin` with the following `sudo` command:
 
 ```bash
-sudo -u neo4j neo4j-admin ‹command›
+$ sudo -u neo4j neo4j-admin ‹command›
 ```
 
 ## Backup and restore databases
