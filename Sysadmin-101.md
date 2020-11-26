@@ -37,14 +37,14 @@ $ sudo systemctl cat neo4j
 ```bash
 $ hostname
 lab-rh712std1352.ceti.etat-ge.ch
-
-$ uname -a
-Linux lab-rh712std1352.ceti.etat-ge.ch 4.18.0-80.11.2.el8_0.x86_64 #1 SMP Sun Sep 15 11:24:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
 ```
 
 #### Version du système
 
 ```bash
+$ uname -a
+Linux lab-rh712std1352.ceti.etat-ge.ch 4.18.0-80.11.2.el8_0.x86_64 #1 SMP Sun Sep 15 11:24:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+
 $ hostnamectl
    Static hostname: lab-rh712std1352.ceti.etat-ge.ch
          Icon name: computer-vm
@@ -91,6 +91,14 @@ $ sudo vgs
   VG        #PV #LV #SN Attr   VSize   VFree
   vg01        1   1   0 wz--n-  <6.00g 1020.00m
   vg_system   1  11   0 wz--n- <99.50g  <61.53g
+```
+
+## Configuration disques et volumes
+
+Etendre un volume dynamique:
+
+```bsah
+$ sudo lvextend -L +10G -n /dev/vg_system/home_vol -r
 ```
 
 ## Configuration réseau
