@@ -1,6 +1,4 @@
-## Sysadmin 101
-
-### Contrôle du service Neo4j
+## Contrôle du service Neo4j
 
 Démarrer/arrêter/redémarrer le service:
 
@@ -32,7 +30,7 @@ Voir la configuration du service:
 $ sudo systemctl cat neo4j
 ```
 
-### Description du système
+## Description du système
 
 #### Adresse du système
 
@@ -86,7 +84,16 @@ Filesystem                           Size  Used Avail Use% Mounted on
 …
 ```
 
-### Configuration réseau
+ou encore:
+
+```bash
+$ sudo vgs 
+  VG        #PV #LV #SN Attr   VSize   VFree
+  vg01        1   1   0 wz--n-  <6.00g 1020.00m
+  vg_system   1  11   0 wz--n- <99.50g  <61.53g
+```
+
+## Configuration réseau
 
 #### Liste des services qui écoutent sur un port réseau
 
@@ -146,7 +153,7 @@ $ sudo python3 -m http.server 80
 Serving HTTP on 0.0.0.0 port 80 (http://0.0.0.0:80/) ...
 ```
 
-### Packages applicatifs
+## Packages applicatifs
 
 #### Liste des packages installés
 
@@ -174,7 +181,7 @@ $ sudo yum updateinfo
 $ sudo yum update
 ```
 
-### Utilisateurs
+## Utilisateurs
 
 Ajouter un nouvel utilisateur:
 
@@ -190,6 +197,6 @@ $ sudo echo "‹username›  ALL=(ALL)  NOPASSWD: ALL" > /etc/sudoers.d/‹usern
 $ sudo chmod 400 /etc/sudoers.d/‹username›
 ```
 
-### Articles de référence
+## Articles de référence
 
 * [Yum command Cheat Sheet for Red Hat Enterprise Linux](https://access.redhat.com/sites/default/files/attachments/rh_yum_cheatsheet_1214_jcs_print-1.pdf)
