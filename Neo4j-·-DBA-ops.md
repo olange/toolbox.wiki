@@ -73,6 +73,9 @@ Load and dump operations are are meant to move a database from one system to ano
 * If the database doesn’t exist prior to loading, it must be created, using `CREATE DATABASE`
 * When loading database dumps, if the database already exists, you must drop it first, using `DROP DATABASE`.
 
+In case of «Not a valid Neo4j archive» exception, check this article:  
+[Neo4j KB › neo4j-admin load causes "Not a valid Neo4j archive"](https://neo4j.com/developer/kb/neo4j-admin-load-causes-not-a-valid-neo4j-archive/)
+
 ## Administration
 
 Neo4j Operations Manual › Manage Databases › Administration and configuration  
