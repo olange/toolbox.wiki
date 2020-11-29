@@ -36,21 +36,21 @@ $ sudo systemctl cat neo4j
 
 ```bash
 $ hostname
-lab-rh712std1352.ceti.etat-ge.ch
+hostname.domain.tld
 ```
 
 #### Version du système
 
 ```bash
 $ uname -a
-Linux lab-rh712std1352.ceti.etat-ge.ch 4.18.0-80.11.2.el8_0.x86_64 #1 SMP Sun Sep 15 11:24:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+Linux hostname.domain.tld 4.18.0-80.11.2.el8_0.x86_64 #1 SMP Sun Sep 15 11:24:21 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
 
 $ hostnamectl
-   Static hostname: lab-rh712std1352.ceti.etat-ge.ch
+   Static hostname: hostname.domain.tld
          Icon name: computer-vm
            Chassis: vm
-        Machine ID: 9f8c80860ef9aaef06cd18d3891c8179
-           Boot ID: 06712f0f4efb44a68ccf76e75c1a4d55
+        Machine ID: AAABBBCCCDDDEEE1112222XXXYYYZZZZ
+           Boot ID: QQQRRRSSSOOOPPP1112222WWWVVVTTTT
     Virtualization: kvm
   Operating System: Red Hat Enterprise Linux 8.2 (Ootpa)
        CPE OS Name: cpe:/o:redhat:enterprise_linux:8.2:GA
@@ -154,7 +154,7 @@ public (active)
 
 #### Démarrer un petit serveur HTTP
 
-Pour vérifier qu'on peut accéder à la VMdepuis un poste de travail sur http://lab-rh712std1352.ceti.etat-ge.ch/:
+Pour vérifier qu'on peut accéder à la VMdepuis un poste de travail sur http://hostname.domain.tld/:
 
 ```bash
 $ sudo python3 -m http.server 80
